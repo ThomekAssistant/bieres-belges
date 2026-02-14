@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Guide des Bières Belges | Les Meilleures Trouvailles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4A853;
+            --gold-dark: #B8941F;
+            --belgian-red: #C41E3A;
+            --belgian-yellow: #FDDA24;
+            --dark: #1A1A1A;
+            --cream: #F5F1E8;
+            --foam: #FFFEF7;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #2D1810 50%, var(--dark) 100%);
+            min-height: 100vh;
+            color: var(--cream);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '🍺';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.03;
+            top: -5rem;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--cream);
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .belgian-flag {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            margin: 1.5rem auto;
+            width: 120px;
+            height: 30px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .flag-stripe {
+            flex: 1;
+            height: 100%;
+        }
+
+        .flag-stripe:nth-child(1) { background: var(--dark); }
+        .flag-stripe:nth-child(2) { background: var(--belgian-yellow); }
+        .flag-stripe:nth-child(3) { background: var(--belgian-red); }
+
+        /* Search Section */
+        .search-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1.2rem 1.5rem 1.2rem 3.5rem;
+            font-size: 1.1rem;
+            border: 2px solid var(--gold-dark);
+            border-radius: 50px;
+            background: rgba(255,255,255,0.05);
+            color: var(--cream);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 168, 83, 0.3);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .search-input::placeholder {
+            color: rgba(245, 241, 232, 0.5);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.3rem;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.2rem;
+            border: 1px solid var(--gold-dark);
+            background: transparent;
+            color: var(--cream);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        /* Stats */
+        .stats-bar {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(212, 168, 83, 0.1);
+            border-top: 1px solid var(--gold-dark);
+            border-bottom: 1px solid var(--gold-dark);
+            margin-bottom: 2rem;
+        }
+
+        .stats-bar p {
+            font-size: 0.95rem;
+            color: var(--gold);
+        }
+
+        /* Beer Grid */
+        .beer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .beer-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(212, 168, 83, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+        }
+
+        .beer-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(212, 168, 83, 0.2);
+        }
+
+        .beer-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(212, 168, 83, 0.15) 0%, transparent 100%);
+            border-bottom: 1px solid rgba(212, 168, 83, 0.1);
+        }
+
+        .beer-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .beer-brewery {
+            font-size: 0.95rem;
+            color: rgba(245, 241, 232, 0.7);
+            font-style: italic;
+        }
+
+        .beer-content {
+            padding: 1.5rem;
+        }
+
+        .beer-type {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--belgian-red);
+            color: white;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .beer-type.blond { background: #F4D03F; color: #2C3E50; }
+        .beer-type.brune { background: #5D4037; }
+        .beer-type.ambree { background: #D35400; }
+        .beer-type.triple { background: #F39C12; color: #2C3E50; }
+        .beer-type.lambic { background: #E91E63; }
+        .beer-type.trappist { background: #34495E; }
+        .beer-type.abbaye { background: #8E44AD; }
+        .beer-type.saison { background: #27AE60; }
+        .beer-type.witbier { background: #F7DC6F; color: #2C3E50; }
+        .beer-type.gueuze { background: #E67E22; }
+
+        .beer-description {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: rgba(245, 241, 232, 0.9);
+            margin-bottom: 1.5rem;
+        }
+
+        .beer-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(212, 168, 83, 0.2);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: rgba(245, 241, 232, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .beer-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(212, 168, 83, 0.2);
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .rating-text {
+            font-size: 0.9rem;
+            color: rgba(245, 241, 232, 0.7);
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            grid-column: 1 / -1;
+        }
+
+        .no-results-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .no-results h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .no-results p {
+            color: rgba(245, 241, 232, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(212, 168, 83, 0.2);
+            background: rgba(0,0,0,0.3);
+        }
+
+        footer p {
+            color: rgba(245, 241, 232, 0.5);
+            font-size: 0.9rem;
+        }
+
+        footer .highlight {
+            color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .beer-grid { grid-template-columns: 1fr; padding: 0 1rem 2rem; }
+            .search-container { padding: 0 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="belgian-flag">
+            <div class="flag-stripe"></div>
+            <div class="flag-stripe"></div>
+            <div class="flag-stripe"></div>
+        </div>
+        <h1>Le Guide des Bières Belges</h1>
+        <p class="subtitle">Les meilleures trouvailles des brasseries belges 🇧🇪</p>
+    </header>
+
+    <div class="search-container">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="searchInput" placeholder="Rechercher une bière, brasserie, type...">
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Toutes</button>
+            <button class="filter-btn" data-filter="blond">Blondes</button>
+            <button class="filter-btn" data-filter="brune">Brunes</button>
+            <button class="filter-btn" data-filter="triple">Triples</button>
+            <button class="filter-btn" data-filter="trappist">Trappistes</button>
+            <button class="filter-btn" data-filter="lambic">Lambics</button>
+            <button class="filter-btn" data-filter="abbaye">Abbayes</button>
+            <button class="filter-btn" data-filter="saison">Saisons</button>
+        </div>
+    </div>
+
+    <div class="stats-bar">
+        <p>🍺 <span id="beerCount">35</span> bières belges référencées • Filtrage en temps réel</p>
+    </div>
+
+    <div class="beer-grid" id="beerGrid">
+        <!-- Les bières seront injectées ici par JavaScript -->
+    </div>
+
+    <footer>
+        <p>🍺 Guide des Bières Belges • <span class="highlight">À consommer avec modération</span> • Santé !</p>
+    </footer>
+
+    <script>
+        // Base de données des bières belges
+        const beers = [
+            {
+                name: "Westvleteren 12",
+                brewery: "Saint-Sixtus Abbey",
+                type: "trappist",
+                typeLabel: "Trappiste",
+                description: "Considérée comme la meilleure bière du monde. Une quadruple trappiste rare et recherchée avec des notes de caramel, chocolat et fruits secs.",
+                abv: "10.2%",
+                ibu: "38",
+                color: "Brune",
+                rating: 5,
+                location: "Westvleteren"
+            },
+            {
+                name: "Orval",
+                brewery: "Abbaye d'Orval",
+                type: "trappist",
+                typeLabel: "Trappiste",
+                description: "Unique et incomparable. Une trappiste ambrée avec une touche Brettanomyces qui lui donne son caractère funky et fruité.",
+                abv: "6.2%",
+                ibu: "36",
+                color: "Ambrée",
+                rating: 5,
+                location: "Villers-devant-Orval"
+            },
+            {
+                name: "Chimay Bleue",
+                brewery: "Abbaye de Scourmont",
+                type: "trappist",
+                typeLabel: "Trappiste",
+                description: "La plus forte des Chimay. Une brune trappiste aux arômes de pruneau, cacao et pain grillé. Parfaite pour l'affinage.",
+                abv: "9.0%",
+                ibu: "35",
+                color: "Brune",
+                rating: 4.5,
+                location: "Chimay"
+            },
+            {
+                name: "Rochefort 10",
+                brewery: "Abbaye Notre-Dame de Saint-Rémy",
+                type: "trappist",
+                typeLabel: "Trappiste",
+                description: "Une quadruple trappiste puissante et complexe avec des notes de figue, caramel et épices. Un classique incontournable.",
+                abv: "11.3%",
+                ibu: "27",
+                color: "Brune",
+                rating: 5,
+                location: "Rochefort"
+            },
+            {
+                name: "Westmalle Tripel",
+                brewery: "Abbaye de Westmalle",
+                type: "trappist",
+                typeLabel: "Trappiste",
+                description: "La reine des tripels trappistes. Fruitée, épicée avec une amertume élégante. Le standard de référence pour le style.",
+                abv: "9.5%",
+                ibu: "36",
+                color: "Blonde",
+                rating: 5,
+                location: "Westmalle"
+            },
+            {
+                name: "Achel Blonde",
+                brewery: "Abbaye d'Achel",
+                type: "trappist",
+                typeLabel: "Trappiste",
+                description: "Une trappiste plus légère mais tout en finesse. Équilibre parfait entre malt et houblon avec une finale sèche.",
+                abv: "8.0%",
+                ibu: "30",
+                color: "Blonde",
+                rating: 4.5,
+                location: "Achel"
+            },
+            {
+                name: "Duvel",
+                brewery: "Duvel Moortgat",
+                type: "blond",
+                typeLabel: "Blonde Forte",
+                description: "La blonde de référence. Pétillante, houblonnée avec une amertume rafraîchissante. 'Le diable' en flamand.",
+                abv: "8.5%",
+                ibu: "33",
+                color: "Blonde",
+                rating: 4.5,
+                location: "Breendonk"
+            },
+            {
+                name: "Duvel Tripel Hop",
+                brewery: "Duvel Moortgat",
+                type: "triple",
+                typeLabel: "Triple",
+                description: "Version houblonnée du Duvel classique avec des houblons aromatiques supplémentaires. Plus fruitée et résineuse.",
+                abv: "9.5%",
+                ibu: "45",
+                color: "Blonde",
+                rating: 4.5,
+                location: "Breendonk"
+            },
+            {
+                name: "Chouffe",
+                brewery: "Brasserie d'Achouffe",
+                type: "blond",
+                typeLabel: "Blonde",
+                description: "La bière des lutins ! Fruitée, épicée avec une touche de coriandre. Une blonde ardennaise pleine de caractère.",
+                abv: "8.0%",
+                ibu: "22",
+                color: "Blonde",
+                rating: 4.5,
+                location: "Achouffe"
+            },
+            {
+                name: "La Chouffe Houblon",
+                brewery: "Brasserie d'Achouffe",
+                type: "triple",
+                typeLabel: "IPA Belge",
+                description: "Version houblonnée de la Chouffe. Alliance parfaite entre IPA américaine et bière belge forte.",
+                abv: "9.0%",
+                ibu: "55",
+                color: "Blonde",
+                rating: 4.5,
+                location: "Achouffe"
+            },
+            {
+                name: "Delirium Tremens",
+                brewery: "Huyghe Brewery",
+                type: "blond",
+                typeLabel: "Blonde Forte",
+                description: "Célèbre pour ses éléphants roses. Une blonde forte triple fermentation avec des notes fruitées et épicées.",
+                abv: "8.5%",
+                ibu: "26",
+                color: "Blonde",
+                rating: 4,
+                location: "Melle"
+            },
+            {
+                name: "Delirium Nocturnum",
+                brewery: "Huyghe Brewery",
+                type: "brune",
+                typeLabel: "Brune",
+                description: "La sœur brune du Tremens. Notes de chocolat, caramel et fruits secs avec une belle rondeur.",
+                abv: "8.5%",
+                ibu: "28",
+                color: "Brune",
+                rating: 4,
+                location: "Melle"
+            },
+            {
+                name: "Kwak",
+                brewery: "Brouwerij Bosteels",
+                type: "ambree",
+                typeLabel: "Ambrée",
+                description: "Fameuse pour son verre en forme de sablier. Ambrée maltée avec des notes de caramel et fruits secs.",
+                abv: "8.4%",
+                ibu: "24",
+                color: "Ambrée",
+                rating: 4,
+                location: "Buggenhout"
+            },
+            {
+                name: "Pauwel Kwak",
+                brewery: "Brouwerij Bosteels",
+                type: "ambree",
+                typeLabel: "Ambrée",
+                description: "Version originale de la Kwak avec son verre ballon unique. Parfaite avec des fromages forts.",
+                abv: "8.0%",
+                ibu: "22",
+                color: "Ambrée",
+                rating: 4,
+                location: "Buggenhout"
+            },
+            {
+                name: "Karmeliet Triple",
+                brewery: "Brouwerij Bosteels",
+                type: "triple",
+                typeLabel: "Triple",
+                description: "Triple à base de 3 grains (orge, blé, avoine). Crémeuse, vanillée avec une finale douce.",
+                abv: "8.4%",
+                ibu: "24",
+                color: "Blonde",
+                rating: 4.5,
+                location: "Buggenhout"
+            },
+            {
+                name: "St. Bernardus Abt 12",
+                brewery: "St. Bernardus Brewery",
+                type: "abbaye",
+                typeLabel: "Abbaye",
+                description: "Quadruple abbaye brassée avec les anciennes recettes de Westvleteren. Complexe et fruitée.",
+                abv: "10.0%",
+                ibu: "27",
+                color: "Brune",
+                rating: 5,
+                location: "Watou"
+            },
+            {
+                name: "St. Bernardus Tripel",
+                brewery: "St. Bernardus Brewery",
+                type: "abbaye",
+                typeLabel: "Abbaye",
+                description: "Tripel fruitée avec des arômes de banane, abricot et levure belge. Très équilibrée.",
+                abv: "8.0%",
+                ibu: "30",
+                color: "Blonde",
+                rating: 4.5,
+                location: "Watou"
+            },
+            {
+                name: "Tripel Karmeliet",
+                brewery: "Brouwerij Bosteels",
+                type: "triple",
+                typeLabel: "Triple",
+                description: "Une des meilleures triples du monde. Vanille, banane et une texture crémeuse inégalée.",
+                abv: "8.4%",
+                ibu: "24",
+                color: "Blonde",
+                rating: 5,
+                location: "Buggenhout"
+            },
+            {
+                name: "Cantillon Gueuze",
+                brewery: "Brasserie Cantillon",
+                type: "gueuze",
+                typeLabel: "Gueuze",
+                description: "La référence des lambics bruxellois. Assemblage de lambics jeunes et vieux. Acidité vinifiante.",
+                abv: "5.5%",
+                ibu: "N/A",
+                color: "Ambrée",
+                rating: 5,
+                location: "Bruxelles"
+            },
+            {
+                name: "Cantillon Kriek",
+                brewery: "Brasserie Cantillon",
+                type: "lambic",
+                typeLabel: "Lambic Fruité",
+                description: "Lambic vieilli avec des cerises Schaarbeek. Acide, fruité, complexe. Une œuvre d'art.",
+                abv: "5.0%",
+                ibu: "N/A",
+                color: "Rouge",
+                rating: 5,
+                location: "Bruxelles"
+            },
+            {
+                name: "Lindemans Kriek",
+                brewery: "Lindemans Brewery",
+                type: "lambic",
+                typeLabel: "Lambic Fruité",
+                description: "Lambic aux cerises plus accessible. Doux, fruité, parfait comme introduction aux lambics.",
+                abv: "3.5%",
+                ibu: "12",
+                color: "Rouge",
+                rating: 4,
+                location: "Vlezenbeek"
+            },
+            {
+                name: "Lindemans Pêcheresse",
+                brewery: "Lindemans Brewery",
+                type: "lambic",
+                typeLabel: "Lambic Fruité",
+                description: "Lambic aux pêches. Doux, fruité, désaltérant. Excellent en dessert.",
+                abv: "2.5%",
+                ibu: "N/A",
+                color: "Orangé",
+                rating: 4,
+                location: "Vlezenbeek"
+            },
+            {
+                name: "Boon Kriek",
+                brewery: "Brouwerij Boon",
+                type: "lambic",
+                typeLabel: "Lambic Fruité",
+                description: "Lambic traditionnel aux cerises. Moins sucré que Lindemans, plus authentique.",
+                abv: "4.0%",
+                ibu: "N/A",
+                color: "Rouge",
+                rating: 4.5,
+                location: "Lembeek"
+            },
+            {
+                name: "Rodenbach Classic",
+                brewery: "Brouwerij Rodenbach",
+                type: "brune",
+                typeLabel: "Rouge des Flandres",
+                description: "Bière vieillie en fûts de chêne. Acidité douce, notes vineuses de cerise et porto.",
+                abv: "5.2%",
+                ibu: "N/A",
+                color: "Rouge-brun",
+                rating: 4.5,
+                location: "Roeselare"
+            },
+            {
+                name: "Rodenbach Grand Cru",
+                brewery: "Brouwerij Rodenbach",
+                type: "brune",
+                typeLabel: "Rouge des Flandres",
+                description: "Assemblage de 2/3 bière vieillie 24 mois et 1/3 jeune. Complexité exceptionnelle.",
+                abv: "6.0%",
+                ibu: "N/A",
+                color: "Rouge-brun",
+                rating: 5,
+                location: "Roeselare"
+            },
+            {
+                name: "Duchesse de Bourgogne",
+                brewery: "Verhaeghe Brewery",
+                type: "brune",
+                typeLabel: "Rouge des Flandres",
+                description: "Surnommée 'le Bordeaux de Belgique'. Vieillie en fûts, notes de cerise, chocolat et vin.",
+                abv: "6.2%",
+                ibu: "N/A",
+                color: "Rouge-brun",
+                rating: 4.5,
+                location: "Vichte"
+            },
+            {
+                name: "Sint Bernardus Wit",
+                brewery: "St. Bernardus Brewery",
+                type: "witbier",
+                typeLabel: "Witbier",
+                description: "Blanche traditionnelle avec écorce d'orange et coriandre. Rafraîchissante et légère.",
+                abv: "5.5%",
+                ibu: "15",
+                color: "Blanche",
+                rating: 4,
+                location: "Watou"
+            },
+            {
+                name: "Hoegaarden",
+                brewery: "Hoegaarden Brewery",
+                type: "witbier",
+                typeLabel: "Witbier",
+                description: "La witbier la plus célèbre au monde. Épices, orange, mousse onctueuse.",
+                abv: "4.9%",
+                ibu: "15",
+                color: "Blanche",
+                rating: 3.5,
+                location: "Hoegaarden"
+            },
+            {
+                name: "Saison Dupont",
+                brewery: "Brasserie Dupont",
+                type: "saison",
+                typeLabel: "Saison",
+                description: "La référence absolue des saisons. Sèche, épicée, fruitée avec une amertume croquante.",
+                abv: "6.5%",
+                ibu: "38",
+                color: "Ambrée",
+                rating: 5,
+                location: "Tourpes"
+            },
+            {
+                name: "Fantôme",
+                brewery: "Brasserie Fantôme",
+                type: "saison",
+                typeLabel: "Saison",
+                description: "Saison artisanale de la Brasserie Fantôme. Terreuse, épicée, unique à chaque brassin.",
+                abv: "8.0%",
+                ibu: "N/A",
+                color: "Ambrée",
+                rating: 4.5,
+                location: "Soy"
+            },
+            {
+                name: "Poperings Hommelbier",
+                brewery: "Leroy Brewery",
+                type: "blond",
+                typeLabel: "Pale Ale Belge",
+                description: "Bière blonde houblonnée avec des houblons de Poperinge. Florale, citronnée.",
+                abv: "7.5%",
+                ibu: "40",
+                color: "Blonde",
+                rating: 4,
+                location: "Poperinge"
+            },
+            {
+                name: "Gulden Draak",
+                brewery: "Van Steenberge Brewery",
+                type: "abbaye",
+                typeLabel: "Quadruple",
+                description: "Dragon doré ! Quadruple puissante avec des notes de caramel, malt torréfié et fruits confits.",
+                abv: "10.5%",
+                ibu: "30",
+                color: "Brune",
+                rating: 4.5,
+                location: "Ertvelde"
+            },
+            {
+                name: "Piraat",
+                brewery: "Van Steenberge Brewery",
+                type: "blond",
+                typeLabel: "IPA Belge",
+                description: "'Le Pirate'. Bière blonde fortement houblonnée avec une amertume résineuse.",
+                abv: "10.5%",
+                ibu: "50",
+                color: "Ambrée",
+                rating: 4,
+                location: "Ertvelde"
+            },
+            {
+                name: "Straffe Hendrik Quadrupel",
+                brewery: "De Halve Maan",
+                type: "abbaye",
+                typeLabel: "Quadruple",
+                description: "Bruges en bouteille. Quadruple riche en malt avec des notes de figue et dattes.",
+                abv: "11.0%",
+                ibu: "35",
+                color: "Brune",
+                rating: 4.5,
+                location: "Bruges"
+            },
+            {
+                name: "Brugse Zot",
+                brewery: "De Halve Maan",
+                type: "blond",
+                typeLabel: "Blonde",
+                description: "Le 'Fou de Bruges'. Blonde accessible avec des notes de banane et d'agrumes.",
+                abv: "6.0%",
+                ibu: "20",
+                color: "Blonde",
+                rating: 4,
+                location: "Bruges"
+            }
+        ];
+
+        // Afficher les bières
+        function renderBeers(beersToShow) {
+            const grid = document.getElementById('beerGrid');
+            const countElement = document.getElementById('beerCount');
+            
+            countElement.textContent = beersToShow.length;
+            
+            if (beersToShow.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">🍺</div>
+                        <h3>Aucune bière trouvée</h3>
+                        <p>Essayez une autre recherche ou un autre filtre</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = beersToShow.map(beer => `
+                <div class="beer-card" data-type="${beer.type}">
+                    <div class="beer-header">
+                        <h2 class="beer-name">${beer.name}</h2>
+                        <p class="beer-brewery">${beer.brewery} • ${beer.location}</p>
+                    </div>
+                    <div class="beer-content">
+                        <span class="beer-type ${beer.type}">${beer.typeLabel}</span>
+                        <p class="beer-description">${beer.description}</p>
+                        <div class="beer-stats">
+                            <div class="stat">
+                                <div class="stat-value">${beer.abv}</div>
+                                <div class="stat-label">Alcool</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${beer.ibu}</div>
+                                <div class="stat-label">IBU</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">${beer.color}</div>
+                                <div class="stat-label">Couleur</div>
+                            </div>
+                        </div>
+                        <div class="beer-rating">
+                            <span class="stars">${'★'.repeat(Math.floor(beer.rating))}${'☆'.repeat(5 - Math.floor(beer.rating))}</span>
+                            <span class="rating-text">${beer.rating}/5</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filtres
+        let currentFilter = 'all';
+        let searchTerm = '';
+
+        function filterBeers() {
+            let filtered = beers;
+            
+            // Filtre par type
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(b => b.type === currentFilter);
+            }
+            
+            // Filtre par recherche
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filtered = filtered.filter(b => 
+                    b.name.toLowerCase().includes(term) ||
+                    b.brewery.toLowerCase().includes(term) ||
+                    b.typeLabel.toLowerCase().includes(term) ||
+                    b.location.toLowerCase().includes(term)
+                );
+            }
+            
+            renderBeers(filtered);
+        }
+
+        // Event listeners
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                filterBeers();
+            });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            filterBeers();
+        });
+
+        // Affichage initial
+        renderBeers(beers);
+    </script>
+</body>
+</html>
